@@ -1,0 +1,20 @@
+# Ignore PyCharm/IDEA project files
+.idea/ 
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore build and distribution folders
+build/
+dist/
+*.spec
+
+# Ignore environment folders
+venv/
+.env/
+.venv/
+
+# Ignore other system files
+.DS_Store
+Thumbs.db
