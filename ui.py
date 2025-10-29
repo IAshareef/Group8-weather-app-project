@@ -1,4 +1,3 @@
-# ui.py
 import tkinter as tk
 from tkinter import ttk, messagebox
 from PIL import Image, ImageTk
@@ -25,7 +24,7 @@ class WeatherApp:
         self.client = WeatherClient()
         self.chart_canvas = None
 
-        # ----------------- HEADER -----------------
+        #HEADER
         header = tk.Label(
             root, text="🌦️ Weather Dashboard",
             font=("Segoe UI", 22, "bold"),
@@ -33,7 +32,7 @@ class WeatherApp:
         )
         header.pack(fill="x")
 
-        # ----------------- SEARCH SECTION -----------------
+        #SEARCH SECTION
         search_frame = tk.Frame(root, bg="#e8f0fe")
         search_frame.pack(pady=20)
 
@@ -59,7 +58,7 @@ class WeatherApp:
         )
         save_btn.pack(side="left", padx=5)
 
-        # ----------------- CURRENT WEATHER -----------------
+        #CURRENT WEATHER
         self.weather_frame = tk.Frame(root, bg="#ffffff", bd=2, relief="groove")
         self.weather_frame.pack(padx=30, pady=15, fill="x")
 
@@ -72,7 +71,7 @@ class WeatherApp:
         )
         self.info_label.pack()
 
-        # ----------------- FORECAST SECTION -----------------
+        #FORECAST SECTION
         forecast_header = tk.Label(
             root, text="📅 5-Day Forecast", font=("Segoe UI", 18, "bold"),
             bg="#e8f0fe", fg="#202124"
@@ -85,10 +84,10 @@ class WeatherApp:
         )
         self.forecast_label.pack()
 
-        # ----------------- CHART SECTION -----------------
+        #CHART SECTION
         self.chart_canvas = None
 
-        # ----------------- FAVOURITE CITIES -----------------
+        #FAVOURITE CITIES
         fav_title = tk.Label(
             root, text="⭐ Favourite Cities", font=("Segoe UI", 18, "bold"),
             bg="#e8f0fe", fg="#202124"
@@ -98,7 +97,7 @@ class WeatherApp:
         self.fav_frame = tk.Frame(root, bg="#e8f0fe")
         self.fav_frame.pack()
 
-        # ----------------- LOADING AREA -----------------
+        #LOADING AREA
         self.loading_frame = tk.Frame(root, bg="#e8f0fe")
         self.loading_frame.pack(pady=(10, 5))
 
@@ -119,7 +118,7 @@ class WeatherApp:
         self.load_favorites()
         self.load_location_weather()
 
-    # ----------------- WEATHER METHODS -----------------
+    #WEATHER METHODS
     def search_weather(self, city=None):
         city = city or self.city_entry.get().strip()
         if not city:
@@ -152,17 +151,18 @@ class WeatherApp:
         desc = current["weather"][0]["description"].title()
         icon_code = current["weather"][0]["icon"]
 
-        # --- Display icon ---
+        #Display icon
         icon_url = f"http://openweathermap.org/img/wn/{icon_code}@2x.png"
         icon_response = requests.get(icon_url)
         icon_image = Image.open(BytesIO(icon_response.content))
         icon_photo = ImageTk.PhotoImage(icon_image)
         self.icon_label.config(image=icon_photo)
-        self.icon_label.image = icon_photo
+        self.icon_label.image = icon_photo  # type: ignore
+
 
         self.info_label.config(text=f"{city_name}\n{temp}°C\n{desc}")
 
-        # --- Forecast ---
+        #Forecast
         forecast_text = ""
         dates, min_temps, max_temps = [], [], []
 
@@ -197,7 +197,7 @@ class WeatherApp:
         self.chart_canvas.draw()
         self.chart_canvas.get_tk_widget().pack(pady=10)
 
-    # ----------------- FAVOURITES -----------------
+    #FAVOURITES
     def load_favorites(self):
         for widget in self.fav_frame.winfo_children():
             widget.destroy()
@@ -232,7 +232,7 @@ class WeatherApp:
             else:
                 messagebox.showinfo("Info", f"'{city}' is already in favourites.")
 
-    # ----------------- GEOLOCATION -----------------
+    #GEOLOCATION
     def load_location_weather(self):
         try:
             res = requests.get("https://ipapi.co/json/", timeout=5)
@@ -246,9 +246,9 @@ class WeatherApp:
         except Exception:
             pass
 
-    # ----------------- SPINNER + PROGRESS METHODS -----------------
+    #SPINNER + PROGRESS METHODS
     def start_spinner(self):
-        """Start the animated loading spinner and progress bar."""
+        #Start the animated loading spinner and progress bar.
         self._spinner_running = True
         self.loading_label.config(text="Loading")
         self.progress.start(8)
@@ -266,3 +266,4 @@ class WeatherApp:
         self._spinner_running = False
         self.progress.stop()
         self.loading_label.config(text="")
+
